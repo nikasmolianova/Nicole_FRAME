@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 <script src="assets/js/validation.js" defer></script>
+<script src="assets/js/calculator.js" defer></script>
 <!-- Tailwind CSS через CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- CSS плагінів -->
@@ -119,32 +120,33 @@
     /* поля вводу: білий фон, бордова рамка, підсвічування при фокусі */
     .field { @apply min-h-[3.4rem] w-full rounded-none border border-primary bg-white px-4 py-[0.7rem] text-fs-base transition duration-300 placeholder:text-muted hover:bg-cream focus:ring-2 focus:ring-primary; scroll-margin-top: 8rem; }
 
-/* Error */
-.field[aria-invalid="true"] {
-  @apply border-red-600 bg-red-50 pr-12 focus:ring-red-600;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23dc2626' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 6v5M10 14h.01'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.25rem;
-}
+    /* Error */
+    .field[aria-invalid="true"] {
+      @apply border-red-600 bg-red-50 pr-12 focus:ring-red-600;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23dc2626' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 6v5M10 14h.01'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.25rem;
+    }
 
-/* Success */
-.field[data-state="valid"] {
-  @apply border-emerald-600 pr-12 focus:ring-emerald-600;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.25rem;
-}
+    /* Success */
+    .field[data-state="valid"] {
+      @apply border-emerald-600 pr-12 focus:ring-emerald-600;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.5l4 4 8-9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.25rem;
+    }
 
-/* Поле дати: іконка лівіше від рідного значка календаря */
-input[type="date"].field[aria-invalid="true"],
-input[type="date"].field[data-state="valid"] { background-position: right 3rem center; }
+    /* Поле дати: іконка лівіше від рідного значка календаря */
+    input[type="date"].field[aria-invalid="true"],
+    input[type="date"].field[data-state="valid"] { background-position: right 3rem center; }
 
-/* Textarea: іконка вгорі, а не посередині */
-textarea.field[aria-invalid="true"],
-textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
-   .form-group { @apply mb-1 flex flex-col gap-[0.6rem]; }
+    /* Textarea: іконка вгорі, а не посередині */
+    textarea.field[aria-invalid="true"],
+    textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
+
+    .form-group { @apply mb-1 flex flex-col gap-[0.6rem]; }
     .form-group label, legend { @apply text-fs-md font-medium; }
 
     .nav-link { @apply whitespace-nowrap font-medium text-primary transition duration-300 hover:text-secondary; }
@@ -237,11 +239,11 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
       <div class="max-w-[68rem] py-6 md:py-12">
         <p class="mb-3 text-sm md:text-[1.15rem] font-medium uppercase tracking-[0.1em]">Портретна та комерційна фотографія</p>
         <h1 id="hero-title" class="mb-4 grid text-2xl sm:text-4xl md:text-[clamp(3.95rem,5.6vw,5.75rem)] leading-tight md:leading-[1.08]">
-  <!-- Невидимий повний текст: резервує місце (сторінка не «стрибає») і читається скрінрідерами -->
-  <span class="invisible col-start-1 row-start-1">Мистецтво бачити важливе. Застигла естетика вашого моменту</span>
-  <!-- Сюди друкує Typed.js -->
-  <span id="typed-text" class="col-start-1 row-start-1" aria-hidden="true"></span>
-</h1>
+          <!-- Невидимий повний текст: резервує місце (сторінка не «стрибає») і читається скрінрідерами -->
+          <span class="invisible col-start-1 row-start-1">Мистецтво бачити важливе. Застигла естетика вашого моменту</span>
+          <!-- Сюди друкує Typed.js -->
+          <span id="typed-text" class="col-start-1 row-start-1" aria-hidden="true"></span>
+        </h1>
         <p class="mb-8 max-w-[46rem] text-base md:text-[1.6rem] leading-relaxed md:leading-[1.55]">Nicole Frame — це простір, де фотографія домінує над зайвим шумом. Досконалий колір, глибока атмосфера та бездоганний сервіс від першого кліка.</p>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 md:gap-[3.95rem]">
           <a href="#calculator" class="btn btn-primary border-[3px] px-6 md:px-10 py-3 md:py-[1.1rem] text-base md:text-[1.4rem]">Розрахувати вартість</a>
@@ -288,51 +290,51 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
         <button type="button" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Комерція</button>
       </div>
 
-     <div class="mb-8 grid gap-x-5 gap-y-7 sm:grid-cols-2 md:grid-cols-3">
-  <article class="group flex flex-col">
-    <a href="assets/images/portfolio-1.jpg" data-fancybox="portfolio-gallery" data-caption="Особиста історія · Портрет" class="mb-3 block overflow-hidden rounded">
-      <img src="assets/images/portfolio-1.jpg" alt="Особиста історія" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
-    </a>
-    <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Особиста історія</h3>
-    <p class="text-sm md:text-fs-md text-primary">Портрет</p>
-  </article>
-  <article class="group flex flex-col">
-    <a href="assets/images/portfolio-2.jpg" data-fancybox="portfolio-gallery" data-caption="Разом вдома · Родина" class="mb-3 block overflow-hidden rounded">
-      <img src="assets/images/portfolio-2.jpg" alt="Разом вдома" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
-    </a>
-    <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Разом вдома</h3>
-    <p class="text-sm md:text-fs-md text-primary">Родина</p>
-  </article>
-  <article class="group flex flex-col">
-    <a href="assets/images/portfolio-3.jpg" data-fancybox="portfolio-gallery" data-caption="Прогулянка вдвох · Історія кохання" class="mb-3 block overflow-hidden rounded">
-      <img src="assets/images/portfolio-3.jpg" alt="Прогулянка вдвох" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
-    </a>
-    <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Прогулянка вдвох</h3>
-    <p class="text-sm md:text-fs-md text-primary">Історія кохання</p>
-  </article>
-  <article class="group flex flex-col">
-    <a href="assets/images/portfolio-4.jpg" data-fancybox="portfolio-gallery" data-caption="День, коли ви кажете «так» · Весілля" class="mb-3 block overflow-hidden rounded">
-      <img src="assets/images/portfolio-4.jpg" alt="Весільна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
-    </a>
-    <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">День, коли ви кажете «так»</h3>
-    <p class="text-sm md:text-fs-md text-primary">Весілля</p>
-  </article>
-  <article class="group flex flex-col">
-    <a href="assets/images/portfolio-5.jpg" data-fancybox="portfolio-gallery" data-caption="Люди за брендом · Комерція" class="mb-3 block overflow-hidden rounded">
-      <img src="assets/images/portfolio-5.jpg" alt="Комерційна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
-    </a>
-    <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Люди за брендом</h3>
-    <p class="text-sm md:text-fs-md text-primary">Комерція</p>
-  </article>
-  <article class="group flex flex-col">
-    <a href="assets/images/portfolio-6.jpg" data-fancybox="portfolio-gallery" data-caption="Момент тільки для вас · Портрет" class="mb-3 block overflow-hidden rounded">
-      <img src="assets/images/portfolio-6.jpg" alt="Портретна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
-    </a>
-    <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Момент тільки для вас</h3>
-    <p class="text-sm md:text-fs-md text-primary">Портрет</p>
-  </article>
-</div>
-      <!-- ===================== КІНЕЦЬ ГАЛЕРЕЇ ПОРТФОЛІО ===================== -->
+      <div class="mb-8 grid gap-x-5 gap-y-7 sm:grid-cols-2 md:grid-cols-3">
+        <article class="group flex flex-col">
+          <a href="assets/images/portfolio-1.jpg" data-fancybox="portfolio-gallery" data-caption="Особиста історія · Портрет" class="mb-3 block overflow-hidden rounded">
+            <img src="assets/images/portfolio-1.jpg" alt="Особиста історія" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          </a>
+          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Особиста історія</h3>
+          <p class="text-sm md:text-fs-md text-primary">Портрет</p>
+        </article>
+        <article class="group flex flex-col">
+          <a href="assets/images/portfolio-2.jpg" data-fancybox="portfolio-gallery" data-caption="Разом вдома · Родина" class="mb-3 block overflow-hidden rounded">
+            <img src="assets/images/portfolio-2.jpg" alt="Разом вдома" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          </a>
+          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Разом вдома</h3>
+          <p class="text-sm md:text-fs-md text-primary">Родина</p>
+        </article>
+        <article class="group flex flex-col">
+          <a href="assets/images/portfolio-3.jpg" data-fancybox="portfolio-gallery" data-caption="Прогулянка вдвох · Історія кохання" class="mb-3 block overflow-hidden rounded">
+            <img src="assets/images/portfolio-3.jpg" alt="Прогулянка вдвох" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          </a>
+          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Прогулянка вдвох</h3>
+          <p class="text-sm md:text-fs-md text-primary">Історія кохання</p>
+        </article>
+        <article class="group flex flex-col">
+          <a href="assets/images/portfolio-4.jpg" data-fancybox="portfolio-gallery" data-caption="День, коли ви кажете «так» · Весілля" class="mb-3 block overflow-hidden rounded">
+            <img src="assets/images/portfolio-4.jpg" alt="Весільна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          </a>
+          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">День, коли ви кажете «так»</h3>
+          <p class="text-sm md:text-fs-md text-primary">Весілля</p>
+        </article>
+        <article class="group flex flex-col">
+          <a href="assets/images/portfolio-5.jpg" data-fancybox="portfolio-gallery" data-caption="Люди за брендом · Комерція" class="mb-3 block overflow-hidden rounded">
+            <img src="assets/images/portfolio-5.jpg" alt="Комерційна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          </a>
+          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Люди за брендом</h3>
+          <p class="text-sm md:text-fs-md text-primary">Комерція</p>
+        </article>
+        <article class="group flex flex-col">
+          <a href="assets/images/portfolio-6.jpg" data-fancybox="portfolio-gallery" data-caption="Момент тільки для вас · Портрет" class="mb-3 block overflow-hidden rounded">
+            <img src="assets/images/portfolio-6.jpg" alt="Портретна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          </a>
+          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Момент тільки для вас</h3>
+          <p class="text-sm md:text-fs-md text-primary">Портрет</p>
+        </article>
+      </div>
+      <!-- КІНЕЦЬ ГАЛЕРЕЇ ПОРТФОЛІО -->
 
       <div class="flex justify-center"><a href="#" class="btn btn-primary">Переглянути всі роботи</a></div>
     </div>
@@ -392,180 +394,138 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
   </section>
 
   <!-- КАЛЬКУЛЯТОР -->
-<section id="calculator" aria-labelledby="calc-title" class="sec bg-surface-alt">
-  <div class="wrap">
-    <h2 id="calc-title" class="section-title">Розрахуйте вартість зйомки</h2>
-    <p class="section-desc mb-3 pt-4">Виберіть сесію та додаткові послуги. Надішліть заявку, щоб обговорити доступність — тут не відбувається оплата.</p>
+  <section id="calculator" aria-labelledby="calc-title" class="sec bg-surface-alt">
+    <div class="wrap">
+      <h2 id="calc-title" class="section-title">Розрахуйте вартість зйомки</h2>
+      <p class="section-desc mb-3 pt-4">Виберіть сесію та додаткові послуги. Надішліть заявку, щоб обговорити доступність — тут не відбувається оплата.</p>
 
-    <div class="grid items-start gap-x-10 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr]">
-      <div role="group" aria-label="Перемикач типу послуги" class="grid grid-cols-1 sm:grid-cols-2 md:col-start-1">
-        <button type="button" class="tab bg-white px-4 py-3 md:py-[1.1rem] text-sm md:text-fs-base" aria-pressed="true">Особиста зйомка · B2C</button>
-        <button type="button" class="tab bg-white px-4 py-3 md:py-[1.1rem] text-sm md:text-fs-base -mt-px sm:mt-0 sm:-ml-px" aria-pressed="false">Комерційна зйомка · B2B</button>
-      </div>
+      <div class="grid items-start gap-x-10 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr]">
+        <!-- Перемикач B2C / B2B -->
+        <div role="group" aria-label="Перемикач типу послуги" class="grid grid-cols-1 sm:grid-cols-2 md:col-start-1">
+          <button type="button" data-calc-mode="b2c" class="tab bg-white px-4 py-3 md:py-[1.1rem] text-sm md:text-fs-base" aria-pressed="true">Особиста зйомка · B2C</button>
+          <button type="button" data-calc-mode="b2b" class="tab bg-white px-4 py-3 md:py-[1.1rem] text-sm md:text-fs-base -mt-px sm:mt-0 sm:-ml-px" aria-pressed="false">Комерційна зйомка · B2B</button>
+        </div>
 
-      <div class="contents">
-        <form class="mt-6 md:mt-8 md:col-start-1 md:row-start-2">
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div class="form-group">
-              <label for="shooting-type">Тип зйомки</label>
-              <select id="shooting-type" name="type" class="field">
-                <option value="portrait">Портрет</option>
-                <option value="family">Родина</option>
-                <option value="love-story">Історія кохання</option>
-                <option value="wedding">Весілля</option>
-              </select>
+        <div class="contents">
+          <!-- Ліва колонка: вибір параметрів -->
+          <form id="calc-form" class="mt-6 md:mt-8 md:col-start-1 md:row-start-2" novalidate>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="form-group">
+                <label for="shooting-type">Тип зйомки</label>
+                <select id="shooting-type" name="type" class="field"></select>
+              </div>
+              <div class="form-group">
+                <label for="shooting-duration">Тривалість</label>
+                <select id="shooting-duration" name="duration" class="field"></select>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="shooting-duration">Тривалість</label>
-              <select id="shooting-duration" name="duration" class="field">
-                <option value="1">1 година — 3 000&nbsp;₴</option>
-                <option value="2">2 години — 5 000&nbsp;₴</option>
-                <option value="3">3 години — 7 000&nbsp;₴</option>
-              </select>
+
+            <!-- Числове поле: кількість учасників (захист рівня 1: min / max / step) -->
+            <div class="form-group mt-4">
+              <label for="participants" id="participants-label">Кількість учасників зйомки</label>
+              <input type="number" id="participants" name="participants"
+                     min="1" max="20" step="1" value="2" inputmode="numeric" required
+                     aria-describedby="participants-error" class="field">
+              <p id="participants-error" class="invisible min-h-[1.25rem] text-sm text-red-700"></p>
             </div>
-          </div>
 
-          <p class="mb-6 md:mb-8 mt-1 text-xs md:text-fs-md text-muted">Особисте: портрет, сімейна, любовна історія, весілля. Комерційне: бренд, продукт або командна фотографія.</p>
+            <p id="calc-mode-hint" class="mb-6 md:mb-8 mt-1 text-xs md:text-fs-md text-muted"></p>
 
-          <fieldset class="flex flex-col gap-3 md:gap-[0.85rem] border-0">
-            <legend class="mb-2">Додатки</legend>
-            <label class="addon">
-              <input type="checkbox" name="addons" value="retouch" class="size-5 md:size-[1.4rem] shrink-0 accent-primary">
-              <span class="flex-1 text-xs md:text-fs-base">Додаткове ретушування · 5 зображень</span>
-              <span class="addon-price">+ 800&nbsp;₴</span>
-            </label>
-            <label class="addon">
-              <input type="checkbox" name="addons" value="urgent" class="size-5 md:size-[1.4rem] shrink-0 accent-primary">
-              <span class="flex-1 text-xs md:text-fs-base">Термінова обробка · 24–48 годин</span>
-              <span class="addon-price">+ 1 000&nbsp;₴</span>
-            </label>
-            <label class="addon">
-              <input type="checkbox" name="addons" value="second" class="size-5 md:size-[1.4rem] shrink-0 accent-primary">
-              <span class="flex-1 text-xs md:text-fs-base">Другий фотограф</span>
-              <span class="addon-price">+ 2 000&nbsp;₴</span>
-            </label>
-            <label class="addon">
-              <input type="checkbox" name="addons" value="studio" class="size-5 md:size-[1.4rem] shrink-0 accent-primary">
-              <span class="flex-1 text-xs md:text-fs-base">Бронювання студії</span>
-              <span class="addon-price">+ 1 500&nbsp;₴</span>
-            </label>
-            <label class="addon">
-              <input type="checkbox" name="addons" value="location" class="size-5 md:size-[1.4rem] shrink-0 accent-primary">
-              <span class="flex-1 text-xs md:text-fs-base">Додаткова локація</span>
-              <span class="addon-price">+ 600&nbsp;₴</span>
-            </label>
-          </fieldset>
+            <fieldset id="calc-addons" class="flex flex-col gap-3 md:gap-[0.85rem] border-0">
+              <legend class="mb-2">Додатки</legend>
+            </fieldset>
 
-          <p class="mt-6 md:mt-8 text-xs md:text-fs-md text-muted">Для комерційних проєктів права використання та вимоги до виробництва перевіряються з вашим брифом перед остаточним розрахунком.</p>
-        </form>
+            <p id="calc-footnote" class="mt-6 md:mt-8 text-xs md:text-fs-md text-muted"></p>
+          </form>
 
-        <div aria-live="polite" class="mt-8 border border-primary bg-white p-5 sm:p-8 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
-          <h3 class="mb-4 md:mb-6 text-xl md:text-[2.2rem]">Ваш розрахунок</h3>
+          <!-- Права колонка: чек + форма заявки -->
+          <div class="mt-8 border border-primary bg-white p-5 sm:p-8 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
+            <h3 class="mb-4 md:mb-6 text-xl md:text-[2.2rem]">Ваш розрахунок</h3>
 
-          <ul class="flex flex-col gap-3 md:gap-4 border-b border-primary pb-4 md:pb-6 text-sm md:text-fs-base">
-            <li class="flex items-baseline justify-between gap-4"><span>Портрет · 1 година</span> <span class="font-heading font-semibold">3 000&nbsp;₴</span></li>
-            <li class="flex items-baseline justify-between gap-4 text-muted"><span>Додатки</span> <span>не обрано</span></li>
-          </ul>
-
-          <div class="flex items-baseline justify-between gap-4 pb-4 pt-4 md:pt-5">
-            <span class="text-sm md:text-fs-base font-semibold">Орієнтовна сума</span>
-            <span class="font-heading text-xl md:text-[2.4rem] font-semibold text-primary">від 3 000&nbsp;₴</span>
-          </div>
-
-          <div class="mb-6 border-b border-primary pb-6">
-            <h4 class="mb-3 md:mb-4 font-sans text-sm md:text-fs-md font-semibold">У вартість входить</h4>
-            <ul class="flex flex-col gap-2 md:gap-[0.7rem] text-xs md:text-fs-md leading-relaxed">
-              <li class="flex items-center gap-2">✓ <span>Зйомка обраної тривалості</span></li>
-              <li class="flex items-center gap-2">✓ <span>[кількість] оброблених фото</span></li>
-              <li class="flex items-center gap-2">✓ <span>[формат передачі: онлайн-галерея]</span></li>
-              <li class="flex items-center gap-2">✓ <span>Термін здачі: [кількість] днів</span></li>
+            <!-- aria-live лише на чеку й сумі, а не на всій колонці з формою -->
+            <ul id="calc-summary-list" aria-live="polite" class="flex flex-col gap-3 md:gap-4 border-b border-primary pb-4 md:pb-6 text-sm md:text-fs-base">
+              <li class="flex items-baseline justify-between gap-4"><span>Портрет · 1 година</span> <span class="font-heading font-semibold">3 000&nbsp;₴</span></li>
+              <li class="flex items-baseline justify-between gap-4 text-muted"><span>Додатки</span> <span>не обрано</span></li>
             </ul>
+
+            <div class="flex items-baseline justify-between gap-4 pb-4 pt-4 md:pt-5">
+              <span class="text-sm md:text-fs-base font-semibold">Орієнтовна сума</span>
+              <span id="calc-total-price" aria-live="polite" class="font-heading text-xl md:text-[2.4rem] font-semibold text-primary">від 3 000&nbsp;₴</span>
+            </div>
+
+            <div class="mb-6 border-b border-primary pb-6">
+              <h4 class="mb-3 md:mb-4 font-sans text-sm md:text-fs-md font-semibold">У вартість входить</h4>
+              <ul id="calc-included-list" class="flex flex-col gap-2 md:gap-[0.7rem] text-xs md:text-fs-md leading-relaxed"></ul>
+            </div>
+
+            <p class="mb-6 text-xs text-muted">Остаточна ціна та доступність підтверджуються особисто. Для закріплення дати потрібен депозит 30%.</p>
+
+            <!-- ФОРМА ЗАЯВКИ -->
+            <form id="lead-form" class="mx-auto grid w-full max-w-2xl grid-cols-1 gap-x-4 sm:grid-cols-2 md:grid-cols-1 min-[1600px]:grid-cols-2" novalidate>
+              <div id="form-alert" role="alert" class="col-span-full mb-4 hidden border border-red-600 bg-red-50 px-4 py-3 text-sm text-red-700"></div>
+
+              <div class="form-group">
+                <label for="user-name" class="text-sm font-semibold">Ваше ім'я</label>
+                <input type="text" id="user-name" name="name" autocomplete="name" autocapitalize="words" required aria-required="true" aria-describedby="user-name-error" class="field">
+                <p id="user-name-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Будь ласка, введіть ім'я (мін. 2 символи)</p>
+              </div>
+
+              <div class="form-group">
+                <label for="user-email" class="text-sm font-semibold">Електронна пошта</label>
+                <input type="email" id="user-email" name="email" placeholder="you@example.com" inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="off" required aria-required="true" aria-describedby="user-email-error" class="field">
+                <p id="user-email-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Введіть коректну адресу електронної пошти</p>
+              </div>
+
+              <div class="form-group">
+                <label for="user-phone" class="text-sm font-semibold">Номер телефону</label>
+                <input type="tel" id="user-phone" name="phone" placeholder="+380 (__) ___-__-__" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="user-phone-error" class="field">
+                <p id="user-phone-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Введіть повний номер телефону</p>
+              </div>
+
+              <div class="form-group">
+                <label for="user-date" class="text-sm font-semibold">Бажана дата (необов'язково)</label>
+                <input type="date" id="user-date" name="date" aria-describedby="user-date-error" class="field">
+                <p id="user-date-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Оберіть дату не раніше сьогоднішньої</p>
+              </div>
+
+              <div class="form-group col-span-full">
+                <label for="user-message" class="text-sm font-semibold">Повідомлення (необов'язково)</label>
+                <textarea id="user-message" name="message" rows="3" maxlength="1000" aria-describedby="user-message-error" class="field"></textarea>
+                <p id="user-message-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Повідомлення не може перевищувати 1000 символів</p>
+              </div>
+
+              <!-- Сюди калькулятор автоматично записує обраний тариф і суму -->
+              <input type="hidden" id="calc-payload" name="calculation" value="">
+
+              <div class="col-span-full mt-2">
+                <button type="submit" id="submit-btn" class="btn btn-primary w-full py-3.5 text-base font-medium">Надіслати заявку</button>
+                <p class="mt-3 text-center text-xs text-muted">
+                  Надсилаючи заявку, ви погоджуєтеся з <a href="#" class="underline hover:text-primary">Політикою конфіденційності</a>. Це запит, а не підтверджене бронювання.
+                </p>
+              </div>
+            </form>
           </div>
-
-          <p class="mb-6 text-xs text-muted">Остаточна ціна та доступність підтверджуються особисто. Для закріплення дати потрібен депозит 30%.</p>
- <!-- ФОРМА -->
-
-<form id="lead-form" class="mx-auto grid w-full max-w-2xl grid-cols-1 gap-x-4 sm:grid-cols-2 md:grid-cols-1 min-[1600px]:grid-cols-2" novalidate>
-  <div id="form-alert" role="alert" class="col-span-full mb-4 hidden border border-red-600 bg-red-50 px-4 py-3 text-sm text-red-700"></div>
-
-  <!-- Ім'я -->
-  <div class="form-group">
-    <label for="user-name" class="text-sm font-semibold">Ваше ім'я</label>
-    <input type="text" id="user-name" name="name"
-           autocomplete="name" autocapitalize="words"
-           required aria-required="true" aria-describedby="user-name-error" class="field">
-    <p id="user-name-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Будь ласка, введіть ім'я (мін. 2 символи)</p>
-  </div>
-
-  <!-- Email -->
-  <div class="form-group">
-    <label for="user-email" class="text-sm font-semibold">Електронна пошта</label>
-    <input type="email" id="user-email" name="email" placeholder="you@example.com"
-           inputmode="email" autocomplete="email" autocorrect="off" autocapitalize="off"
-           required aria-required="true" aria-describedby="user-email-error" class="field">
-    <p id="user-email-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Введіть коректну адресу електронної пошти</p>
-  </div>
-
-  <!-- Телефон -->
-  <div class="form-group">
-    <label for="user-phone" class="text-sm font-semibold">Номер телефону</label>
-    <input type="tel" id="user-phone" name="phone" placeholder="+380 (__) ___-__-__"
-           inputmode="tel" autocomplete="tel"
-           required aria-required="true" aria-describedby="user-phone-error" class="field">
-    <p id="user-phone-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Введіть повний номер телефону</p>
-  </div>
-
-  <!-- Дата -->
-  <div class="form-group">
-    <label for="user-date" class="text-sm font-semibold">Бажана дата (необов'язково)</label>
-    <input type="date" id="user-date" name="date" aria-describedby="user-date-error" class="field">
-    <p id="user-date-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Оберіть дату починаючи від сьогодні</p>
-  </div>
-
-  <!-- Повідомлення: на всю ширину -->
-  <div class="form-group col-span-full">
-    <label for="user-message" class="text-sm font-semibold">Повідомлення (необов'язково)</label>
-    <textarea id="user-message" name="message" rows="2" maxlength="1000"
-              aria-describedby="user-message-error" class="field min-h-[5rem] resize-y"></textarea>
-    <p id="user-message-error" class="invisible min-h-[1.25rem] text-sm text-red-700">Повідомлення не може перевищувати 1000 символів</p>
-  </div>
-
-  <!-- Кнопка: на всю ширину -->
-  <button type="submit" id="submit-btn"
-          class="col-span-full mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-primary-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 md:text-fs-base">
-    Надіслати заявку
-  </button>
-</form>
-<!-- МОДАЛЬНЕ ВІКНО: імітація успішного надсилання -->
-<dialog id="success-modal"
-        aria-labelledby="success-title" aria-describedby="success-desc"
-        class="m-auto w-[calc(100%-2rem)] max-w-md border border-emerald-500 bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
-  <div class="p-6 text-center md:p-8">
-    <div class="mx-auto mb-4 grid size-12 place-items-center rounded-full border border-emerald-500 text-emerald-600" aria-hidden="true">
-      <i class="fa-solid fa-check text-xl"></i>
-    </div>
-    <h2 id="success-title" class="mb-2 text-xl md:text-2xl">Дякуємо! Ваше повідомлення успішно надіслано.</h2>
-    <p id="success-desc" class="mb-6 text-sm text-muted md:text-base">
-      Це імітація надсилання: дані нікуди не передаються, бо сервер не підключено.
-    </p>
-    <button type="button" id="success-close" class="btn btn-primary min-h-12 w-full">Закрити</button>
-  </div>
-</dialog>
-
-
-<!-- Згода: інформаційний текст під кнопкою (чекбокса немає) -->
-<p class="mt-4 text-center text-xs leading-relaxed text-muted">
-  Надсилаючи заявку, ви погоджуєтеся з
-  <a href="#" target="_blank" rel="noopener"
-     class="relative underline hover:text-primary after:absolute after:-inset-3 after:content-['']">Політикою конфіденційності</a>.
-  Це запит, а не підтверджене бронювання.
-</p>
-      
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- МОДАЛЬНЕ ВІКНО: імітація успішного надсилання -->
+  <dialog id="success-modal"
+          aria-labelledby="success-title" aria-describedby="success-desc"
+          class="m-auto w-[calc(100%-2rem)] max-w-md border border-emerald-500 bg-white p-0 text-ink shadow-xl backdrop:bg-ink/60">
+    <div class="p-6 text-center md:p-8">
+      <div class="mx-auto mb-4 grid size-12 place-items-center rounded-full border border-emerald-500 text-emerald-600" aria-hidden="true">
+        <i class="fa-solid fa-check text-xl"></i>
+      </div>
+      <h2 id="success-title" class="mb-2 text-xl md:text-2xl">Дякуємо! Ваше повідомлення успішно надіслано.</h2>
+      <p id="success-desc" class="mb-6 text-sm text-muted md:text-base">
+        Це імітація надсилання: дані нікуди не передаються, бо сервер не підключено.
+      </p>
+      <button type="button" id="success-close" class="btn btn-primary min-h-12 w-full">Закрити</button>
+    </div>
+  </dialog>
+
   <!-- FAQ -->
   <section id="faq" aria-labelledby="faq-title" class="sec bg-cream">
     <div class="wrap grid items-start gap-8 md:grid-cols-[1fr_1.8fr] md:gap-16">
@@ -610,7 +570,8 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
       </div>
     </div>
   </section>
- <!-- ВІДЕО -->
+
+  <!-- ВІДЕО -->
   <section class="py-8 md:py-12 bg-cream">
     <div class="mx-auto max-w-[var(--video-max-width)] px-4">
       <figure class="video mb-0">
@@ -636,110 +597,110 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
     </div>
   </section>
 
- <!-- ВІДГУКИ -->
-<section id="reviews" aria-labelledby="reviews-title" class="sec bg-surface-alt" style="--swiper-theme-color: #722138;">
-  <div class="wrap">
-    <div class="mb-6 md:mb-[2.5rem]">
-      <h2 id="reviews-title" class="section-title">Відгуки клієнтів</h2>
-      <p class="section-desc pt-3">Щирі враження людей, з якими ми створили незабутні кадрові історії.</p>
-    </div>
+  <!-- ВІДГУКИ -->
+  <section id="reviews" aria-labelledby="reviews-title" class="sec bg-surface-alt" style="--swiper-theme-color: #722138;">
+    <div class="wrap">
+      <div class="mb-6 md:mb-[2.5rem]">
+        <h2 id="reviews-title" class="section-title">Відгуки клієнтів</h2>
+        <p class="section-desc pt-3">Щирі враження людей, з якими ми створили незабутні кадрові історії.</p>
+      </div>
 
-    <!-- Слайдер -->
-    <div class="swiper reviews-swiper mb-8 md:mb-10">
-      <div class="swiper-wrapper">
+      <!-- Слайдер -->
+      <div class="swiper reviews-swiper mb-8 md:mb-10">
+        <div class="swiper-wrapper">
 
-        <div class="swiper-slide !h-auto">
-          <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
-            <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Планування було легким і зрозумілим, а м'яка підтримка на самій зйомці допомогла мені повністю розслабитися й почуватися впевнено перед камерою.»</p>
-            <div class="flex items-center gap-4">
-              <img src="assets/images/avatar-1.jpg" alt="Олена Коваль" class="size-10 md:size-12 rounded-full object-cover">
-              <div>
-                <p class="text-xs md:text-fs-sm font-semibold">Олена Коваль</p>
-                <p class="text-xs text-muted pt-2">Портретна зйомка</p>
+          <div class="swiper-slide !h-auto">
+            <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
+              <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Планування було легким і зрозумілим, а м'яка підтримка на самій зйомці допомогла мені повністю розслабитися й почуватися впевнено перед камерою.»</p>
+              <div class="flex items-center gap-4">
+                <img src="assets/images/avatar-1.jpg" alt="Олена Коваль" class="size-10 md:size-12 rounded-full object-cover">
+                <div>
+                  <p class="text-xs md:text-fs-sm font-semibold">Олена Коваль</p>
+                  <p class="text-xs text-muted pt-2">Портретна зйомка</p>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
 
-        <div class="swiper-slide !h-auto">
-          <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
-            <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Ми хотіли спокійні, живі фото без награних поз. Сесія пройшла абсолютно невимушено й залишила простір для наших справжніх сімейних емоцій.»</p>
-            <div class="flex items-center gap-4">
-              <img src="assets/images/avatar-2.jpg" alt="Максим та Анна" class="size-10 md:size-12 rounded-full object-cover">
-              <div>
-                <p class="text-xs md:text-fs-sm font-semibold">Максим та Анна</p>
-                <p class="text-xs text-muted pt-2">Сімейна історія</p>
+          <div class="swiper-slide !h-auto">
+            <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
+              <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Ми хотіли спокійні, живі фото без награних поз. Сесія пройшла абсолютно невимушено й залишила простір для наших справжніх сімейних емоцій.»</p>
+              <div class="flex items-center gap-4">
+                <img src="assets/images/avatar-2.jpg" alt="Максим та Анна" class="size-10 md:size-12 rounded-full object-cover">
+                <div>
+                  <p class="text-xs md:text-fs-sm font-semibold">Максим та Анна</p>
+                  <p class="text-xs text-muted pt-2">Сімейна історія</p>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
 
-        <div class="swiper-slide !h-auto">
-          <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
-            <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Чіткий бриф, бездоганно продумана організація зйомки та естетичні кадри, які ідеально передають філософію нашого бренду.»</p>
-            <div class="flex items-center gap-4">
-              <img src="assets/images/avatar-3.jpg" alt="Максим Марченко" class="size-10 md:size-12 rounded-full object-cover">
-              <div>
-                <p class="text-xs md:text-fs-sm font-semibold">Максим Марченко</p>
-                <p class="text-xs text-muted pt-2">Комерційна зйомка</p>
+          <div class="swiper-slide !h-auto">
+            <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
+              <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Чіткий бриф, бездоганно продумана організація зйомки та естетичні кадри, які ідеально передають філософію нашого бренду.»</p>
+              <div class="flex items-center gap-4">
+                <img src="assets/images/avatar-3.jpg" alt="Максим Марченко" class="size-10 md:size-12 rounded-full object-cover">
+                <div>
+                  <p class="text-xs md:text-fs-sm font-semibold">Максим Марченко</p>
+                  <p class="text-xs text-muted pt-2">Комерційна зйомка</p>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
 
-        <div class="swiper-slide !h-auto">
-          <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
-            <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Весільний день пролетів, а фотографії дозволили прожити його знову. Ніколь була поруч непомітно, але зловила всі найщиріші емоції наших рідних.»</p>
-            <div class="flex items-center gap-4">
-              <img src="assets/images/avatar-1.jpg" alt="Софія Гнатюк" class="size-10 md:size-12 rounded-full object-cover">
-              <div>
-                <p class="text-xs md:text-fs-sm font-semibold">Софія Гнатюк</p>
-                <p class="text-xs text-muted pt-2">Весілля</p>
+          <div class="swiper-slide !h-auto">
+            <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
+              <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Весільний день пролетів, а фотографії дозволили прожити його знову. Ніколь була поруч непомітно, але зловила всі найщиріші емоції наших рідних.»</p>
+              <div class="flex items-center gap-4">
+                <img src="assets/images/avatar-1.jpg" alt="Софія Гнатюк" class="size-10 md:size-12 rounded-full object-cover">
+                <div>
+                  <p class="text-xs md:text-fs-sm font-semibold">Софія Гнатюк</p>
+                  <p class="text-xs text-muted pt-2">Весілля</p>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
 
-        <div class="swiper-slide !h-auto">
-          <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
-            <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Прогулянка Львовом перетворилася на справжню історію про нас двох. Ми не вміємо позувати, але на фото виглядаємо природно й щасливо.»</p>
-            <div class="flex items-center gap-4">
-              <img src="assets/images/avatar-3.jpg" alt="Андрій Лисенко" class="size-10 md:size-12 rounded-full object-cover">
-              <div>
-                <p class="text-xs md:text-fs-sm font-semibold">Андрій Лисенко</p>
-                <p class="text-xs text-muted pt-2">Історія кохання</p>
+          <div class="swiper-slide !h-auto">
+            <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
+              <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Прогулянка Львовом перетворилася на справжню історію про нас двох. Ми не вміємо позувати, але на фото виглядаємо природно й щасливо.»</p>
+              <div class="flex items-center gap-4">
+                <img src="assets/images/avatar-3.jpg" alt="Андрій Лисенко" class="size-10 md:size-12 rounded-full object-cover">
+                <div>
+                  <p class="text-xs md:text-fs-sm font-semibold">Андрій Лисенко</p>
+                  <p class="text-xs text-muted pt-2">Історія кохання</p>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
 
-        <div class="swiper-slide !h-auto">
-          <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
-            <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Фото для нашої команди були готові за два дні, як і обіцяли. Прозора ціна без сюрпризів і красивий авторський колір. Рекомендую всім, хто веде бізнес.»</p>
-            <div class="flex items-center gap-4">
-              <img src="assets/images/avatar-3.jpg" alt="Тарас Шевчук" class="size-10 md:size-12 rounded-full object-cover">
-              <div>
-                <p class="text-xs md:text-fs-sm font-semibold">Тарас Шевчук</p>
-                <p class="text-xs text-muted pt-2">Комерційна зйомка</p>
+          <div class="swiper-slide !h-auto">
+            <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
+              <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Фото для нашої команди були готові за два дні, як і обіцяли. Прозора ціна без сюрпризів і красивий авторський колір. Рекомендую всім, хто веде бізнес.»</p>
+              <div class="flex items-center gap-4">
+                <img src="assets/images/avatar-3.jpg" alt="Тарас Шевчук" class="size-10 md:size-12 rounded-full object-cover">
+                <div>
+                  <p class="text-xs md:text-fs-sm font-semibold">Тарас Шевчук</p>
+                  <p class="text-xs text-muted pt-2">Комерційна зйомка</p>
+                </div>
               </div>
-            </div>
-          </article>
-        </div>
+            </article>
+          </div>
 
+        </div>
+      </div>
+
+      <!-- Керування: стрілка · крапки · стрілка + кнопка -->
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div class="flex items-center gap-4">
+          <button type="button" class="reviews-prev icon-btn size-10 md:size-11 text-sm md:text-fs-base" aria-label="Попередній відгук">&larr;</button>
+          <div class="reviews-pagination !static !flex !w-auto items-center"></div>
+          <button type="button" class="reviews-next icon-btn size-10 md:size-11 text-sm md:text-fs-base" aria-label="Наступний відгук">&rarr;</button>
+        </div>
+        <a href="#calculator" class="btn btn-primary w-full sm:w-auto">Забронювати зйомку</a>
       </div>
     </div>
-
-    <!-- Керування: стрілка · крапки · стрілка + кнопка -->
-    <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-      <div class="flex items-center gap-4">
-        <button type="button" class="reviews-prev icon-btn size-10 md:size-11 text-sm md:text-fs-base" aria-label="Попередній відгук">&larr;</button>
-        <div class="reviews-pagination !static !flex !w-auto items-center"></div>
-        <button type="button" class="reviews-next icon-btn size-10 md:size-11 text-sm md:text-fs-base" aria-label="Наступний відгук">&rarr;</button>
-      </div>
-      <a href="#calculator" class="btn btn-primary w-full sm:w-auto">Забронювати зйомку</a>
-    </div>
-  </div>
-</section>
+  </section>
 
   <!-- ФІНАЛЬНИЙ CTA -->
   <section aria-labelledby="cta-title" class="border-b border-primary py-12 md:py-24 text-center bg-cream">
@@ -753,7 +714,7 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
     </div>
   </section>
 
-  <!-- КАРТА-->
+  <!-- КАРТА -->
   <section id="contacts" class="py-8 md:py-12 bg-cream">
     <div class="mx-auto max-w-[var(--map-max-width)] px-4">
 
@@ -813,7 +774,7 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
         <address class="flex flex-col gap-3 md:gap-5 text-sm md:text-fs-lg not-italic">
           <!-- МЕДІА: іконки Font Awesome (envelope, phone) -->
           <a href="mailto:hello@nicoleframe.example" class="inline-flex items-center gap-3 transition duration-300 hover:text-primary"><i class="fa-solid fa-envelope text-primary" aria-hidden="true"></i> hello@nicoleframe.example</a>
-          <a href="tel:+00000000000" class="inline-flex items-center gap-3 transition duration-300 hover:text-primary"><i class="fa-solid fa-phone text-primary" aria-hidden="true"></i> +380988421125</a>
+          <a href="tel:+380988421125" class="inline-flex items-center gap-3 transition duration-300 hover:text-primary"><i class="fa-solid fa-phone text-primary" aria-hidden="true"></i> +380988421125</a>
           <p class="-mt-1 text-xs md:text-fs-sm text-muted">Контактні дані — заповнювачі.</p>
         </address>
         <!-- МЕДІА: іконки соцмереж Font Awesome Brands -->
@@ -830,6 +791,7 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
     </div>
   </div>
 </footer>
+
 <!-- JS плагінів -->
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
@@ -837,8 +799,8 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Swiper: відгуки (3 слайди, крапки + стрілки)
-        new Swiper('.reviews-swiper', {
+    // 1. Swiper: відгуки (крапки + стрілки)
+    new Swiper('.reviews-swiper', {
       loop: true,
       spaceBetween: 24,
       autoplay: { delay: 4000, disableOnInteraction: false, pauseOnMouseEnter: true },
@@ -850,22 +812,15 @@ textarea.field[data-state="valid"] { background-position: right 1rem top 1rem; }
         1024: { slidesPerView: 3 },
       },
     });
-   
 
-
-// 2. Fancybox: портфоліо
-Fancybox.bind('[data-fancybox="portfolio-gallery"]', {
-  Carousel: {
-    transition: 'fade',
-  },
-  Images: {
-    initialSize: 'fit',
-    Panzoom: {
-      maxScale: 3,
-    },
-  },
-});
-
+    // 2. Fancybox: портфоліо
+    Fancybox.bind('[data-fancybox="portfolio-gallery"]', {
+      Carousel: { transition: 'fade' },
+      Images: {
+        initialSize: 'fit',
+        Panzoom: { maxScale: 3 },
+      },
+    });
 
     // 3. Typed.js: заголовок Hero
     new Typed('#typed-text', {
