@@ -13,6 +13,7 @@
 <script src="assets/js/validation.js" defer></script>
 <script src="assets/js/calculator.js" defer></script>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" as="image" href="/assets/images/hero-bg.webp" fetchpriority="high">
 <!-- CSS плагінів -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
@@ -562,16 +563,13 @@
       </div>
 
       <!-- Контейнер карти -->
-      <figure class="media-container w-full aspect-[4/3] md:aspect-video rounded-none shadow-md">
-        <iframe
-          class="w-full h-full border-0"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2571.482165285022!2d23.999797576447364!3d49.87097122891816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473addca83080a49%3A0x2dae445f57b188!2z0LLRg9C70LjRhtGPINCf0ZbQtCDQk9C-0LvQvtGB0LrQvtC8LCAyMCwg0JvRjNCy0ZbQsiwg0JvRjNCy0ZbQstGB0YzQutCwINC-0LHQu9Cw0YHRgtGMLCA3OTAwMA!5e0!3m2!1suk!2sua!4v1793791169425!5m2!1suk!2sua"
-          title="Розташування фотостудії Nicole Frame на карті Google Maps"
-          aria-label="Інтерактивна карта Google Maps із адресою фотостудії Nicole Frame: вул. Під Голоском, 20, Львів"
-          allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          referrerpolicy="no-referrer-when-downgrade"
-          loading="lazy">
-        </iframe>
+            <figure id="map-box" class="media-container w-full aspect-[4/3] md:aspect-video rounded-none shadow-md">
+        <button type="button" id="map-load"
+                data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2571.482165285022!2d23.999797576447364!3d49.87097122891816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473addca83080a49%3A0x2dae445f57b188!2z0LLRg9C70LjRhtGPINCf0ZbQtCDQk9C-0LvQvtGB0LrQvtC8LCAyMCwg0JvRjNCy0ZbQsiwg0JvRjNCy0ZbQstGB0YzQutCwINC-0LHQu9Cw0YHRgtGMLCA3OTAwMA!5e0!3m2!1suk!2sua!4v1793791169425!5m2!1suk!2sua"
+                class="flex h-full w-full flex-col items-center justify-center gap-2 bg-surface-alt px-4 text-center font-medium text-primary">
+          <span>Показати карту</span>
+          <span class="text-sm text-muted">вул. Під Голоском, 20, Львів</span>
+        </button>
       </figure>
 
     </div>
@@ -663,6 +661,19 @@
       showCursor: false,
       loop: false,
     });
+
+  });
+</script>
+<script>
+  document.getElementById('map-load').addEventListener('click', function () {
+    var box = document.getElementById('map-box');
+    var iframe = document.createElement('iframe');
+    iframe.src = this.dataset.src;
+    iframe.title = 'Розташування фотостудії Nicole Frame на карті Google Maps';
+    iframe.className = 'h-full w-full border-0';
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    box.replaceChildren(iframe);
   });
 </script>
 </body>
