@@ -17,7 +17,7 @@
 <!-- CSS плагінів -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
-
+<link rel="preload" as="image" href="шлях/до/головного-фото.webp" fetchpriority="high">
 <script>
   tailwind.config = {
     theme: {
@@ -179,6 +179,7 @@
     max-width: none !important;
     max-height: none !important;
     object-fit: contain !important;
+    
   }
 </style>
 </head>
@@ -189,7 +190,7 @@
   <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:min-h-[5.5rem] md:py-0">
     <div class="logo">
       <a href="index.html" aria-label="Nicole Frame — на головну" class="block transition duration-300 hover:opacity-80">
-        <!-- МЕДІА: логотип (SVG, локальний файл) -->
+        <!-- МЕДІА: логотип (SVG, локальний файл) -->ґ
         <img src="assets/icons/logo.svg" alt="Nicole Frame" class="h-12 md:h-[4.9rem] w-auto">
       </a>
     </div>
@@ -571,31 +572,30 @@
     </div>
   </section>
 
-  <!-- ВІДЕО -->
-  <section class="py-8 md:py-12 bg-cream">
-    <div class="mx-auto max-w-[var(--video-max-width)] px-4">
-      <figure class="video mb-0">
-        <!-- Адаптивний контейнер -->
-        <div class="aspect-video w-full overflow-hidden rounded-[var(--video-radius)] shadow-lg bg-black">
-          <iframe
-            class="h-full w-full border-0"
-            src="https://www.youtube.com/embed/gG142GTvqis"
-            title="Поради щодо підготовки до фотосесії від Nicole Frame"
-            aria-label="Відеоролик з порадами фотографа Nicole Frame про підготовку до фотосесії"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
-        </div>
+ <!-- ВІДЕО -->
+<section class="py-8 md:py-12 bg-cream">
+  <div class="mx-auto max-w-[var(--video-max-width)] px-4">
+    <figure class="video mb-0">
+      <!-- Адаптивний контейнер -->
+      <div class="aspect-video w-full overflow-hidden rounded-[var(--video-radius)] shadow-lg bg-black">
+        <iframe
+          class="h-full w-full border-0"
+          src="https://www.youtube-nocookie.com/embed/gG142GTvqis"
+          title="Поради щодо підготовки до фотосесії від Nicole Frame"
+          aria-label="Відеоролик з порадами фотографа Nicole Frame про підготовку до фотосесії"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </div>
 
-        <!-- Адаптивний підпис відео -->
-        <figcaption class="mt-3 text-center text-fs-xs md:text-fs-sm font-medium text-muted max-w-xl mx-auto">
-          Подивіться поради фотографа про те, як легко підготуватися до зйомки та почуватися впевнено
-        </figcaption>
-      </figure>
-    </div>
-  </section>
+      <!-- Адаптивний підпис відео -->
+      <figcaption class="mt-3 text-center text-fs-xs md:text-fs-sm font-medium text-muted max-w-xl mx-auto">
+        Подивіться поради фотографа про те, як легко підготуватися до зйомки та почуватися впевнено
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
   <!-- ВІДГУКИ -->
   <section id="reviews" aria-labelledby="reviews-title" class="sec bg-surface-alt" style="--swiper-theme-color: #722138;">
@@ -735,8 +735,7 @@
           aria-label="Інтерактивна карта Google Maps із адресою фотостудії Nicole Frame: вул. Під Голоском, 20, Львів"
           allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           referrerpolicy="no-referrer-when-downgrade"
-          loading="lazy"
-          allowfullscreen>
+          loading="lazy">
         </iframe>
       </figure>
 
@@ -795,7 +794,7 @@
 <!-- JS плагінів -->
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script> 
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
