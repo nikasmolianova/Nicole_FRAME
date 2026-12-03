@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth scroll-pt-[7.5rem] md:scroll-pt-[5.5rem]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Блог Nicole Frame — світло, кадри та живі історії з практики. Поради щодо підготовки до зйомки, локацій та візуального контенту.">
+  <title>Блог — Nicole Frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.16" defer></script>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-[100] w-full border-b border-ink/10 bg-surface-alt">
+    <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:min-h-[5.5rem] md:py-0">
+      <div class="logo">
+        <a href="/" aria-label="Nicole Frame — на головну" class="block transition duration-300 hover:opacity-80">
+          <img src="/assets/icons/logo.svg" alt="Nicole Frame" class="h-12 md:h-[4.9rem] w-auto">
+        </a>
+      </div>
+
+      <nav aria-label="Основна навігація" class="main-nav order-3 w-full md:order-none md:w-auto">
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm md:text-base min-[1100px]:gap-x-6 min-[1350px]:gap-x-[3.8rem] min-[1350px]:text-[1.57rem]">
+          <li class="group relative">
+            <a href="/#portfolio" class="nav-link inline-flex items-center gap-2">Портфоліо
+              <span aria-hidden="true" class="hidden h-[6px] w-[6px] rotate-45 border-b-2 border-r-2 border-current transition duration-300 md:inline-block md:group-hover:-rotate-[135deg] md:group-focus-within:-rotate-[135deg]"></span>
+            </a>
+            <ul class="absolute left-0 top-full z-[200] hidden min-w-56 border border-primary bg-white py-3 shadow-lg md:group-hover:block md:group-focus-within:block">
+              <li><a class="sub-link" href="/portfolio/portrait.html">Портрет</a></li>
+              <li><a class="sub-link" href="/portfolio/family.html">Родина</a></li>
+              <li><a class="sub-link" href="/portfolio/love-story.html">Історія кохання</a></li>
+              <li><a class="sub-link" href="/portfolio/wedding.html">Весілля</a></li>
+              <li><a class="sub-link" href="/portfolio/commercial.html">Комерція</a></li>
+            </ul>
+          </li>
+          <li class="group relative">
+            <a href="/#process" class="nav-link inline-flex items-center gap-2">Послуги
+              <span aria-hidden="true" class="hidden h-[6px] w-[6px] rotate-45 border-b-2 border-r-2 border-current transition duration-300 md:inline-block md:group-hover:-rotate-[135deg] md:group-focus-within:-rotate-[135deg]"></span>
+            </a>
+            <ul class="absolute left-0 top-full z-[200] hidden min-w-56 border border-primary bg-white py-3 shadow-lg md:group-hover:block md:group-focus-within:block">
+              <li><a class="sub-link" href="/#calculator">Особиста зйомка</a></li>
+              <li><a class="sub-link" href="/#calculator">Комерційна зйомка</a></li>
+            </ul>
+          </li>
+          <li><a href="/about.html" class="nav-link">Про мене</a></li>
+          <li><a href="/blog/index.html" aria-current="page" class="nav-link">Блог</a></li>
+          <li><a href="/#contacts" class="nav-link">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex shrink-0 items-center">
+        <a href="/#calculator" class="btn btn-primary text-xs md:text-[1.4rem]">Дізнатися вартість</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ЦЕНТРОВАНИЙ ЗАГОЛОВОК З TYPED.JS + 4 СТАТТІ -->
+    <section aria-labelledby="blog-heading" class="sec bg-cream">
+      <div class="wrap">
+        <div class="mx-auto max-w-4xl text-center">
+          <p class="mb-2 text-fs-xs font-semibold uppercase tracking-[0.15em] text-primary">Блог Nicole Frame</p>
+          <h1 id="blog-heading" class="section-title mx-auto mb-4 grid max-w-3xl text-2xl sm:text-4xl md:text-[clamp(2.6rem,4vw,4.25rem)] leading-[1.12]">
+            <span class="invisible col-start-1 row-start-1">Світло, кадри та живі історії з практики</span>
+            <span id="typed-blog-title" class="col-start-1 row-start-1" aria-hidden="true"></span>
+          </h1>
+          <p class="section-desc mx-auto mb-10 pt-2 text-center">
+            Підбірка матеріалів про підготовку до зйомки, вибір світла, локацій та візуальну естетику.
+          </p>
+        </div>
+
+        <!-- ФІЛЬТРИ ПО ЦЕНТРУ З ВЕЛИКИМ ВІДСТУПОМ -->
+        <div role="group" aria-label="Фільтри статей блогу" class="blog-filters flex flex-wrap justify-center gap-2 md:gap-3" style="margin-top: 3rem; margin-bottom: 5.5rem;">
+          <button type="button" data-category="all" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="true">Усі</button>
+          <button type="button" data-category="preparation" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Підготовка</button>
+          <button type="button" data-category="locations" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Світло і локації</button>
+          <button type="button" data-category="commercial" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Комерція</button>
+        </div>
+<!-- СІТКА З 4 СТАТЕЙ ПО ЦЕНТРУ -->
+        <div id="blog-grid" class="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2">
+          <article data-category="preparation" class="card-lift group flex flex-col border border-primary/15 bg-white">
+            <a href="https://www.village.com.ua/village/service-shopping/specials-style/297447-yak-pozuvati-koli-na-tebe-vsi-divlyatsya" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
+              <img src="/assets/images/portfolio-6.webp" alt="Як позувати, коли на тебе всі дивляться" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </a>
+            <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+              <div>
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs uppercase tracking-[0.08em] text-muted">
+                  <span>Підготовка</span>
+                  <span>Зовнішній матеріал</span>
+                </div>
+                <h2 class="mb-2 text-lg md:text-fs-2xl font-medium leading-[1.2] text-primary transition duration-300 group-hover:text-secondary">
+                  <a href="https://www.village.com.ua/village/service-shopping/specials-style/297447-yak-pozuvati-koli-na-tebe-vsi-divlyatsya" target="_blank" rel="noopener noreferrer">
+                    Як позувати, коли на тебе всі дивляться
+                  </a>
+                </h2>
+                <p class="mb-5 text-sm md:text-fs-md leading-relaxed opacity-85">
+                  Як почуватися невимушено в кадрі, спиратися на рух і взаємодію з предметами та ловити живі емоції без скутості.
+                </p>
+              </div>
+              <div>
+                <a href="https://www.village.com.ua/village/service-shopping/specials-style/297447-yak-pozuvati-koli-na-tebe-vsi-divlyatsya" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-primary transition hover:text-secondary">
+                  Читати статтю <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="locations" class="card-lift group flex flex-col border border-primary/15 bg-white">
+            <a href="https://l-house.in.ua/blogs/tpost/sngxd2jj9a-prirodne-osvtlennya-chastina-1-yakst-svt" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
+              <img src="/assets/images/portfolio-3.webp" alt="Природне освітлення. Частина 1: Якість світла" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </a>
+            <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+              <div>
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs uppercase tracking-[0.08em] text-muted">
+                  <span>Світло і локації</span>
+                  <span>Зовнішній матеріал</span>
+                </div>
+                <h2 class="mb-2 text-lg md:text-fs-2xl font-medium leading-[1.2] text-primary transition duration-300 group-hover:text-secondary">
+                  <a href="https://l-house.in.ua/blogs/tpost/sngxd2jj9a-prirodne-osvtlennya-chastina-1-yakst-svt" target="_blank" rel="noopener noreferrer">
+                    Природне освітлення. Якість світла
+                  </a>
+                </h2>
+                <p class="mb-5 text-sm md:text-fs-md leading-relaxed opacity-85">
+                  Чим відрізняються м'яке та жорстке природне світло, як планувати зйомку під настрій кадру та адаптуватися до погоди.
+                </p>
+              </div>
+              <div>
+                <a href="https://l-house.in.ua/blogs/tpost/sngxd2jj9a-prirodne-osvtlennya-chastina-1-yakst-svt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-primary transition hover:text-secondary">
+                  Читати статтю <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="preparation" class="card-lift group flex flex-col border border-primary/15 bg-white">
+            <a href="https://omala.com.ua/vybir-odiahu-dlia-fotosesii/" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
+              <img src="/assets/images/portfolio-2.webp" alt="Як обрати одяг для фотосесії" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </a>
+            <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+              <div>
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs uppercase tracking-[0.08em] text-muted">
+                  <span>Підготовка</span>
+                  <span>Зовнішній матеріал</span>
+                </div>
+                <h2 class="mb-2 text-lg md:text-fs-2xl font-medium leading-[1.2] text-primary transition duration-300 group-hover:text-secondary">
+                  <a href="https://omala.com.ua/vybir-odiahu-dlia-fotosesii/" target="_blank" rel="noopener noreferrer">
+                    Як обрати одяг для фотосесії
+                  </a>
+                </h2>
+                <p class="mb-5 text-sm md:text-fs-md leading-relaxed opacity-85">
+                  Як поєднати кольори, натуральні фактури та зручні фасони, щоб одяг підкреслював емоції, а не перетягував увагу.
+                </p>
+              </div>
+              <div>
+                <a href="https://omala.com.ua/vybir-odiahu-dlia-fotosesii/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-primary transition hover:text-secondary">
+                  Читати статтю <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="commercial" class="card-lift group flex flex-col border border-primary/15 bg-white">
+            <a href="https://www.theinstapreneurs.com.ua/blog-posts/how-to-organize-shooting-for-brand" target="_blank" rel="noopener noreferrer" class="block overflow-hidden">
+              <img src="/assets/images/portfolio-5.webp" alt="Гайд: як підготуватися до зйомки бренду" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </a>
+            <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+              <div>
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs uppercase tracking-[0.08em] text-muted">
+                  <span>Комерція</span>
+                  <span>Зовнішній матеріал</span>
+                </div>
+                <h2 class="mb-2 text-lg md:text-fs-2xl font-medium leading-[1.2] text-primary transition duration-300 group-hover:text-secondary">
+                  <a href="https://www.theinstapreneurs.com.ua/blog-posts/how-to-organize-shooting-for-brand" target="_blank" rel="noopener noreferrer">
+                    Гайд: як підготуватися до зйомки бренду
+                  </a>
+                </h2>
+                <p class="mb-5 text-sm md:text-fs-md leading-relaxed opacity-85">
+                  Ключові кроки підготовки комерційної зйомки: від брифу, референсів і мудборду до таймінгу, команди та плану на випадок форс-мажору.
+                </p>
+              </div>
+              <div>
+                <a href="https://www.theinstapreneurs.com.ua/blog-posts/how-to-organize-shooting-for-brand" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-medium text-primary transition hover:text-secondary">
+                  Читати статтю <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+        
+    </section>
+
+    <!-- ФІНАЛЬНИЙ CTA -->
+  <section aria-labelledby="cta-title" class="border-b border-primary py-12 md:py-24 text-center bg-cream">
+    <div class="wrap">
+      <h2 id="cta-title" class="section-title">Хочете побачити більше кадрів?</h2>
+      <p class="section-desc mx-auto mb-6 md:mb-9 text-sm md:text-fs-lg text-ink opacity-85 pt-4">Перегляньте портфоліо за напрямами або напишіть нам, щоб обговорити вашу ідею.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-5">
+        <a href="/#portfolio" class="btn btn-primary h-12 md:h-[3.25rem] w-full sm:w-56 text-sm tracking-wide">Переглянути портфоліо</a>
+        <a href="/#contacts" class="btn btn-outline h-12 md:h-[3.25rem] w-full sm:w-56 text-sm tracking-wide">Написати нам</a>
+      </div>
+    </div>
+    
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-alt pt-4">
+    <div class="wrap">
+      <div class="grid gap-8 md:gap-16 py-10 md:py-20 md:grid-cols-[1.5fr_1fr_1.4fr]">
+        <div>
+          <div class="logo">
+            <img src="/assets/icons/logo.svg" alt="Nicole Frame" class="h-12 md:h-[4.9rem] w-auto">
+          </div>
+          <p class="mt-4 md:mt-6 text-sm md:text-fs-lg leading-relaxed opacity-85">Особисті історії. Цілеспрямовані бренд-образи.<br>Фотографія для людей, моментів і бізнесу.</p>
+        </div>
+        <div>
+          <h2 class="mb-4 md:mb-6 font-heading text-xl md:text-[1.8rem] font-medium">Навігація</h2>
+          <nav aria-label="Навігація у підвалі">
+            <ul class="flex flex-col gap-2 md:gap-4 text-sm md:text-fs-lg">
+              <li><a href="/#portfolio" class="footer-link">Портфоліо</a></li>
+              <li><a href="/#process" class="footer-link">Послуги</a></li>
+              <li><a href="/about.html" class="footer-link">Про мене</a></li>
+              <li><a href="/blog/index.html" class="footer-link">Блог</a></li>
+              <li><a href="/#contacts" class="footer-link">Контакти</a></li>
+              <li><a href="/#calculator" class="footer-link">Розрахувати вартість</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div>
+          <h2 class="mb-4 md:mb-6 font-heading text-xl md:text-[1.8rem] font-medium">Плануйте зйомку</h2>
+          <address class="flex flex-col gap-3 md:gap-5 text-sm md:text-fs-lg not-italic">
+            <a href="mailto:hello@nicoleframe.example" class="inline-flex items-center gap-3 transition duration-300 hover:text-primary"><i class="fa-solid fa-envelope text-primary" aria-hidden="true"></i> hello@nicoleframe.example</a>
+            <a href="tel:+380988421125" class="inline-flex items-center gap-3 transition duration-300 hover:text-primary"><i class="fa-solid fa-phone text-primary" aria-hidden="true"></i> +380988421125</a>
+            <p class="-mt-1 text-xs md:text-fs-sm text-muted">Контактні дані — заповнювачі.</p>
+          </address>
+          <nav class="mt-5 md:mt-7 flex gap-4 md:gap-5" aria-label="Соціальні мережі">
+            <a href="#" aria-label="Instagram" class="icon-btn size-10 md:size-[3.5rem]"><i class="fa-brands fa-instagram text-xl md:text-[2.35rem]" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook" class="icon-btn size-10 md:size-[3.5rem]"><i class="fa-brands fa-facebook-f text-xl md:text-[2.35rem]" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn" class="icon-btn size-10 md:size-[3.5rem]"><i class="fa-brands fa-linkedin-in text-xl md:text-[2.35rem]" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-primary py-6 md:py-8 text-xs md:text-fs-base opacity-85">
+        <p><small class="text-inherit">&copy; 2026 Nicole Frame. Усі права захищені.</small></p>
+        <p><a href="#" class="transition duration-300 hover:text-primary">Політика конфіденційності</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const headline = 'Світло, кадри та живі історії з практики';
+      const typedEl = document.getElementById('typed-blog-title');
+
+      if (typedEl) {
+        if (prefersReducedMotion || typeof Typed !== 'function') {
+          typedEl.textContent = headline;
+        } else {
+          new Typed('#typed-blog-title', {
+            strings: [headline],
+            typeSpeed: 50,
+            showCursor: false,
+            loop: false,
+          });
+        }
+      }
+
+      const buttons = document.querySelectorAll('[data-category]');
+      const cards = document.querySelectorAll('#blog-grid [data-category]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.category;
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+          cards.forEach((card) => {
+            const match = selected === 'all' || card.dataset.category === selected;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

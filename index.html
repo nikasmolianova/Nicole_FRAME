@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
-<script src="assets/js/validation.js" defer></script>
-<script src="assets/js/calculator.js" defer></script>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+<script src="/assets/js/validation.js" defer></script>
+<script src="/assets/js/calculator.js" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css">
 <link rel="preload" as="image" href="/assets/images/hero-bg.webp" fetchpriority="high">
 <!-- CSS плагінів -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
@@ -25,9 +25,9 @@
 <header class="sticky top-0 z-[100] w-full border-b border-ink/10 bg-surface-alt">
   <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:min-h-[5.5rem] md:py-0">
     <div class="logo">
-      <a href="index.html" aria-label="Nicole Frame — на головну" class="block transition duration-300 hover:opacity-80">
+      <a href="/" aria-label="Nicole Frame — на головну" class="block transition duration-300 hover:opacity-80">
         <!-- МЕДІА: логотип (SVG, локальний файл) -->
-        <img src="assets/icons/logo.svg" alt="Nicole Frame" class="h-12 md:h-[4.9rem] w-auto">
+        <img src="/assets/icons/logo.svg" alt="Nicole Frame" class="h-12 md:h-[4.9rem] w-auto">
       </a>
     </div>
 
@@ -37,13 +37,13 @@
           <a href="#portfolio" class="nav-link inline-flex items-center gap-2">Портфоліо
             <span aria-hidden="true" class="hidden h-[6px] w-[6px] rotate-45 border-b-2 border-r-2 border-current transition duration-300 md:inline-block md:group-hover:-rotate-[135deg] md:group-focus-within:-rotate-[135deg]"></span>
           </a>
-          <ul class="absolute left-0 top-full z-[200] hidden min-w-56 border border-primary bg-white py-3 shadow-lg md:group-hover:block md:group-focus-within:block">
-            <li><a class="sub-link" href="#portfolio">Портрет</a></li>
-            <li><a class="sub-link" href="#portfolio">Родина</a></li>
-            <li><a class="sub-link" href="#portfolio">Історія кохання</a></li>
-            <li><a class="sub-link" href="#portfolio">Весілля</a></li>
-            <li><a class="sub-link" href="#portfolio">Комерція</a></li>
-          </ul>
+  <ul class="absolute left-0 top-full z-[200] hidden min-w-56 border border-primary bg-white py-3 shadow-lg md:group-hover:block md:group-focus-within:block">
+  <li><a class="sub-link" href="/portfolio/portrait.html">Портрет</a></li>
+  <li><a class="sub-link" href="/portfolio/family.html">Родина</a></li>
+  <li><a class="sub-link" href="/portfolio/love-story.html">Історія кохання</a></li>
+  <li><a class="sub-link" href="/portfolio/wedding.html">Весілля</a></li>
+  <li><a class="sub-link" href="/portfolio/commercial.html">Комерція</a></li>
+</ul>
         </li>
         <li class="group relative">
           <a href="#process" class="nav-link inline-flex items-center gap-2">Послуги
@@ -54,8 +54,8 @@
             <li><a class="sub-link" href="#calculator">Комерційна зйомка</a></li>
           </ul>
         </li>
-        <li><a href="#about" class="nav-link">Про мене</a></li>
-        <li><a href="#" class="nav-link">Блог</a></li>
+        <li><a href="/about.html" class="nav-link">Про мене</a></li>
+        <li><a href="/blog/index.html". class="nav-link">Блог</a></li>
         <li><a href="#contacts" class="nav-link">Контакти</a></li>
       </ul>
     </nav>
@@ -95,7 +95,7 @@
     <div class="wrap grid items-center gap-8 md:grid-cols-2 md:gap-16">
       <div>
         <!-- МЕДІА: фото фотографа (lazy-завантаження) -->
-        <img src="assets/images/photographer.webp" alt="Ніколь — фотограф" loading="lazy" class="h-full max-h-[580px] w-full rounded object-cover">
+        <img src="/assets/images/photographer.webp" alt="Ніколь — фотограф" loading="lazy" class="h-full max-h-[580px] w-full rounded object-cover">
       </div>
       <div class="flex flex-col">
         <p class="mb-2 text-fs-xs font-semibold uppercase tracking-[0.15em] text-accent">Про мене</p>
@@ -107,76 +107,96 @@
           <p>Я вірю, що найкращі кадри народжуються в моментах, коли ви забуваєте про камеру. Сплануємо вашу зйомку з урахуванням цілей, локації та вашого унікального стилю.</p>
           <p>Мій досвід — це понад 3 роки зйомок, де головне — світло, погляд і щирі емоції. Прагну, щоб кожен кадр дарував відчуття краси та впевненості.</p>
         </div>
-        <div class="mt-2"><a href="#portfolio" class="btn btn-primary">Дізнатися більше</a></div>
-      </div>
+        <div class="mt-2"><a href="/about.html" class="btn btn-primary">Дізнатися більше</a></div>
     </div>
   </section>
 
-  <!-- ПОРТФОЛІО -->
+ <!-- ПОРТФОЛІО -->
   <section id="portfolio" aria-labelledby="portfolio-title" class="sec bg-surface-alt">
     <div class="wrap">
       <h2 id="portfolio-title" class="section-title">Портфоліо</h2>
-      <p class="section-desc pt-4">Знайдіть історію, яка нагадує вашу, або натхнення для наступної миті</p>
+      <p class="section-desc pt-2 mb-4">Знайдіть історію, яка нагадує вашу, або натхнення для наступної миті</p>
 
-      <div role="group" aria-label="Фільтри портфоліо" class="mb-8 flex flex-wrap gap-2 md:gap-3">
-        <button type="button" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="true">Усі</button>
-        <button type="button" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Портрет</button>
-        <button type="button" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Родина</button>
-        <button type="button" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Історія кохання</button>
-        <button type="button" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Весілля</button>
-        <button type="button" class="tab px-4 md:px-6 py-2 md:py-[0.7rem] text-sm md:text-fs-md" aria-pressed="false">Комерція</button>
-      </div>
+      <nav aria-label="Категорії портфоліо" class="mb-6 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-b border-primary/20 pb-3 text-base md:text-lg font-medium text-primary">
+        <a href="/portfolio/index.html" class="font-semibold underline decoration-2 underline-offset-4">Усі роботи</a>
+        <span aria-hidden="true" class="text-primary/40">/</span>
+        <a href="/portfolio/portrait.html" class="transition duration-300 hover:opacity-70">Портрет</a>
+        <span aria-hidden="true" class="text-primary/40">/</span>
+        <a href="/portfolio/family.html" class="transition duration-300 hover:opacity-70">Родина</a>
+        <span aria-hidden="true" class="text-primary/40">/</span>
+        <a href="/portfolio/love-story.html" class="transition duration-300 hover:opacity-70">Історія кохання</a>
+        <span aria-hidden="true" class="text-primary/40">/</span>
+        <a href="/portfolio/wedding.html" class="transition duration-300 hover:opacity-70">Весілля</a>
+        <span aria-hidden="true" class="text-primary/40">/</span>
+        <a href="/portfolio/commercial.html" class="transition duration-300 hover:opacity-70">Комерція</a>
+      </nav>
 
       <div class="mb-8 grid gap-x-5 gap-y-7 sm:grid-cols-2 md:grid-cols-3">
         <article class="group flex flex-col">
-          <a href="assets/images/portfolio-1.webp" data-fancybox="portfolio-gallery" data-caption="Особиста історія · Портрет" class="mb-3 block overflow-hidden rounded">
-            <img src="assets/images/portfolio-1.webp" alt="Особиста історія" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          <a href="/portfolio/portrait.html" class="block">
+            <div class="mb-3 overflow-hidden rounded">
+              <img src="/assets/images/portfolio-1.webp" alt="Особиста історія" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Особиста історія</h3>
+            <p class="text-sm md:text-fs-md text-primary">Портрет</p>
           </a>
-          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Особиста історія</h3>
-          <p class="text-sm md:text-fs-md text-primary">Портрет</p>
         </article>
+
         <article class="group flex flex-col">
-          <a href="assets/images/portfolio-2.webp" data-fancybox="portfolio-gallery" data-caption="Разом вдома · Родина" class="mb-3 block overflow-hidden rounded">
-            <img src="assets/images/portfolio-2.webp" alt="Разом вдома" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          <a href="/portfolio/family.html" class="block">
+            <div class="mb-3 overflow-hidden rounded">
+              <img src="/assets/images/portfolio-2.webp" alt="Разом вдома" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Разом вдома</h3>
+            <p class="text-sm md:text-fs-md text-primary">Родина</p>
           </a>
-          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Разом вдома</h3>
-          <p class="text-sm md:text-fs-md text-primary">Родина</p>
         </article>
+
         <article class="group flex flex-col">
-          <a href="assets/images/portfolio-3.webp" data-fancybox="portfolio-gallery" data-caption="Прогулянка вдвох · Історія кохання" class="mb-3 block overflow-hidden rounded">
-            <img src="assets/images/portfolio-3.webp" alt="Прогулянка вдвох" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          <a href="/portfolio/love-story.html" class="block">
+            <div class="mb-3 overflow-hidden rounded">
+              <img src="/assets/images/portfolio-3.webp" alt="Прогулянка вдвох" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Прогулянка вдвох</h3>
+            <p class="text-sm md:text-fs-md text-primary">Історія кохання</p>
           </a>
-          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Прогулянка вдвох</h3>
-          <p class="text-sm md:text-fs-md text-primary">Історія кохання</p>
         </article>
+
         <article class="group flex flex-col">
-          <a href="assets/images/portfolio-4.webp" data-fancybox="portfolio-gallery" data-caption="День, коли ви кажете «так» · Весілля" class="mb-3 block overflow-hidden rounded">
-            <img src="assets/images/portfolio-4.webp" alt="Весільна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          <a href="/portfolio/wedding.html" class="block">
+            <div class="mb-3 overflow-hidden rounded">
+              <img src="/assets/images/portfolio-4.webp" alt="Весільна зйомка" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">День, коли ви кажете «так»</h3>
+            <p class="text-sm md:text-fs-md text-primary">Весілля</p>
           </a>
-          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">День, коли ви кажете «так»</h3>
-          <p class="text-sm md:text-fs-md text-primary">Весілля</p>
         </article>
+
         <article class="group flex flex-col">
-          <a href="assets/images/portfolio-5.webp" data-fancybox="portfolio-gallery" data-caption="Люди за брендом · Комерція" class="mb-3 block overflow-hidden rounded">
-            <img src="assets/images/portfolio-5.webp" alt="Комерційна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          <a href="/portfolio/commercial.html" class="block">
+            <div class="mb-3 overflow-hidden rounded">
+              <img src="/assets/images/portfolio-5.webp" alt="Комерційна зйомка" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Люди за брендом</h3>
+            <p class="text-sm md:text-fs-md text-primary">Комерція</p>
           </a>
-          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Люди за брендом</h3>
-          <p class="text-sm md:text-fs-md text-primary">Комерція</p>
         </article>
+
         <article class="group flex flex-col">
-          <a href="assets/images/portfolio-6.webp" data-fancybox="portfolio-gallery" data-caption="Момент тільки для вас · Портрет" class="mb-3 block overflow-hidden rounded">
-            <img src="assets/images/portfolio-6.webp" alt="Портретна зйомка" loading="lazy" class="aspect-[7/4] w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105">
+          <a href="/portfolio/portrait.html" class="block">
+            <div class="mb-3 overflow-hidden rounded">
+              <img src="/assets/images/portfolio-6.webp" alt="Портретна зйомка" loading="lazy" class="aspect-[7/4] w-full object-cover transition duration-500 group-hover:scale-105">
+            </div>
+            <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Момент тільки для вас</h3>
+            <p class="text-sm md:text-fs-md text-primary">Портрет</p>
           </a>
-          <h3 class="mb-1 text-lg md:text-fs-2xl leading-[1.2] transition duration-300 group-hover:text-secondary">Момент тільки для вас</h3>
-          <p class="text-sm md:text-fs-md text-primary">Портрет</p>
         </article>
       </div>
       <!-- КІНЕЦЬ ГАЛЕРЕЇ ПОРТФОЛІО -->
 
-      <div class="flex justify-center"><a href="#" class="btn btn-primary">Переглянути всі роботи</a></div>
+      <div class="flex justify-center"><a href="/portfolio/index.html" class="btn btn-primary">Переглянути всі роботи</a></div>
     </div>
   </section>
-
   <!-- ЯК ЦЕ ПРАЦЮЄ + ПЕРЕВАГИ -->
   <section id="process" aria-labelledby="process-title" class="sec bg-cream">
     <div class="wrap">
@@ -449,7 +469,7 @@
             <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
               <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Планування було легким і зрозумілим, а м'яка підтримка на самій зйомці допомогла мені повністю розслабитися й почуватися впевнено перед камерою.»</p>
               <div class="flex items-center gap-4">
-                <img src="assets/images/avatar-1.webp" alt="Олена Коваль" class="size-10 md:size-12 rounded-full object-cover">
+                <img src="/assets/images/avatar-1.webp" alt="Олена Коваль" class="size-10 md:size-12 rounded-full object-cover">
                 <div>
                   <p class="text-xs md:text-fs-sm font-semibold">Олена Коваль</p>
                   <p class="text-xs text-muted pt-2">Портретна зйомка</p>
@@ -462,7 +482,7 @@
             <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
               <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Ми хотіли спокійні, живі фото без награних поз. Сесія пройшла абсолютно невимушено й залишила простір для наших справжніх сімейних емоцій.»</p>
               <div class="flex items-center gap-4">
-                <img src="assets/images/avatar-2.webp" alt="Максим та Анна" class="size-10 md:size-12 rounded-full object-cover">
+                <img src="/assets/images/avatar-2.webp" alt="Максим та Анна" class="size-10 md:size-12 rounded-full object-cover">
                 <div>
                   <p class="text-xs md:text-fs-sm font-semibold">Максим та Анна</p>
                   <p class="text-xs text-muted pt-2">Сімейна історія</p>
@@ -475,7 +495,7 @@
             <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
               <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Чіткий бриф, бездоганно продумана організація зйомки та естетичні кадри, які ідеально передають філософію нашого бренду.»</p>
               <div class="flex items-center gap-4">
-                <img src="assets/images/avatar-3.webp" alt="Максим Марченко" class="size-10 md:size-12 rounded-full object-cover">
+                <img src="/assets/images/avatar-3.webp" alt="Максим Марченко" class="size-10 md:size-12 rounded-full object-cover">
                 <div>
                   <p class="text-xs md:text-fs-sm font-semibold">Максим Марченко</p>
                   <p class="text-xs text-muted pt-2">Комерційна зйомка</p>
@@ -488,7 +508,7 @@
             <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
               <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Весільний день пролетів, а фотографії дозволили прожити його знову. Ніколь була поруч непомітно, але зловила всі найщиріші емоції наших рідних.»</p>
               <div class="flex items-center gap-4">
-                <img src="assets/images/avatar-1.webp" alt="Софія Гнатюк" class="size-10 md:size-12 rounded-full object-cover">
+                <img src="/assets/images/avatar-1.webp" alt="Софія Гнатюк" class="size-10 md:size-12 rounded-full object-cover">
                 <div>
                   <p class="text-xs md:text-fs-sm font-semibold">Софія Гнатюк</p>
                   <p class="text-xs text-muted pt-2">Весілля</p>
@@ -501,7 +521,7 @@
             <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
               <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Прогулянка Львовом перетворилася на справжню історію про нас двох. Ми не вміємо позувати, але на фото виглядаємо природно й щасливо.»</p>
               <div class="flex items-center gap-4">
-                <img src="assets/images/avatar-3.webp" alt="Андрій Лисенко" class="size-10 md:size-12 rounded-full object-cover">
+                <img src="/assets/images/avatar-3.webp" alt="Андрій Лисенко" class="size-10 md:size-12 rounded-full object-cover">
                 <div>
                   <p class="text-xs md:text-fs-sm font-semibold">Андрій Лисенко</p>
                   <p class="text-xs text-muted pt-2">Історія кохання</p>
@@ -514,7 +534,7 @@
             <article class="flex h-full flex-col justify-between gap-6 border border-primary/15 bg-white p-6 md:p-8">
               <p class="text-sm md:text-fs-base leading-relaxed opacity-85">«Фото для нашої команди були готові за два дні, як і обіцяли. Прозора ціна без сюрпризів і красивий авторський колір. Рекомендую всім, хто веде бізнес.»</p>
               <div class="flex items-center gap-4">
-                <img src="assets/images/avatar-3.webp" alt="Тарас Шевчук" class="size-10 md:size-12 rounded-full object-cover">
+                <img src="/assets/images/avatar-3.webp" alt="Тарас Шевчук" class="size-10 md:size-12 rounded-full object-cover">
                 <div>
                   <p class="text-xs md:text-fs-sm font-semibold">Тарас Шевчук</p>
                   <p class="text-xs text-muted pt-2">Комерційна зйомка</p>
@@ -584,7 +604,7 @@
       <div>
         <div class="logo">
           <!-- МЕДІА: логотип у футері (SVG) -->
-          <img src="assets/icons/logo.svg" alt="Nicole Frame" class="h-12 md:h-[4.9rem] w-auto">
+          <img src="/assets/icons/logo.svg" alt="Nicole Frame" class="h-12 md:h-[4.9rem] w-auto">
         </div>
         <p class="mt-4 md:mt-6 text-sm md:text-fs-lg leading-relaxed opacity-85">Особисті історії. Цілеспрямовані бренд-образи.<br>Фотографія для людей, моментів і бізнесу.</p>
       </div>
@@ -595,7 +615,7 @@
             <li><a href="#portfolio" class="footer-link">Портфоліо</a></li>
             <li><a href="#process" class="footer-link">Послуги</a></li>
             <li><a href="#about" class="footer-link">Про мене</a></li>
-            <li><a href="#" class="footer-link">Блог</a></li>
+            <li><a href="/blog/index.html". class="footer-link">Блог</a></li>
             <li><a href="#contacts" class="footer-link">Контакти</a></li>
             <li><a href="#calculator" class="footer-link">Розрахувати вартість</a></li>
           </ul>

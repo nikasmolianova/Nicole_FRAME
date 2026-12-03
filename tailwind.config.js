@@ -1,5 +1,5 @@
 module.exports = {
-  content: ["./index.html", "./assets/js/**/*.js"],
+  content: ["./*.html", "./**/*.html", "./assets/js/**/*.js"],
   theme: {
     extend: {
       screens: { sm: '600px', md: '900px' },

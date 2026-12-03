@@ -1,0 +1,338 @@
+/* =========================================================
+   Спільні адаптивні стилі для сторінок портфоліо
+   ========================================================= */
+
+.pf-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: clamp(0.6875rem, 1.2vw, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #722138;
+  margin-bottom: 0.875rem;
+}
+
+.pf-kicker::before {
+  content: "";
+  display: inline-block;
+  width: clamp(1.5rem, 3vw, 2.25rem);
+  height: 1.5px;
+  background-color: #722138;
+  flex-shrink: 0;
+}
+
+.pf-h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 4.4rem);
+  line-height: 1.08;
+  font-weight: 600;
+  color: #26161b;
+  margin: 0;
+}
+
+.pf-h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.65rem, 3.2vw, 3rem);
+  line-height: 1.14;
+  font-weight: 600;
+  color: #26161b;
+  margin: 0;
+}
+
+.pf-divider {
+  width: clamp(3rem, 5vw, 4.5rem);
+  height: 2px;
+  background-color: #722138;
+  border: 0;
+  margin: clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+/* Сітки секцій */
+.pf-hero-grid,
+.pf-intro-grid,
+.pf-package-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.pf-hero-grid {
+  align-items: center;
+}
+
+.pf-intro-grid,
+.pf-package-grid {
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .pf-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+  }
+
+  .pf-intro-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2.5rem;
+  }
+
+  .pf-package-grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pf-hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .pf-intro-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+  }
+
+  .pf-package-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 4.5rem;
+  }
+}
+
+.pf-lead {
+  max-width: 34rem;
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.65;
+  color: rgba(38, 22, 27, 0.9);
+  margin: 0;
+}
+
+.pf-hero-actions {
+  margin-top: 1.5rem;
+}
+
+.pf-hero-actions .btn {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .pf-hero-actions .btn {
+    width: auto;
+  }
+}
+
+/* Компактне зменшення фото в Hero на мобільних */
+.pf-hero-photo {
+  width: 100%;
+  max-width: 23rem;
+  margin-inline: auto;
+  aspect-ratio: 4 / 4.1;
+  overflow: hidden;
+  border: 1px solid rgba(114, 33, 56, 0.35);
+  background-color: #f3ece6;
+}
+
+@media (min-width: 768px) {
+  .pf-hero-photo {
+    max-width: 100%;
+    aspect-ratio: 4 / 4.3;
+  }
+}
+
+.pf-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.pf-intro-text {
+  border-left: 2px solid #722138;
+  padding-left: 1.125rem;
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.7;
+  color: rgba(38, 22, 27, 0.85);
+}
+
+@media (min-width: 768px) {
+  .pf-intro-text {
+    padding-left: 2rem;
+  }
+}
+
+.pf-intro-text p {
+  margin: 0;
+}
+
+/* Заголовок галереї */
+.pf-gallery-header {
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .pf-gallery-header {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pf-gallery-header {
+    margin-bottom: 3.5rem;
+  }
+}
+
+.pf-gallery-subtitle {
+  margin-top: 0.5rem;
+  font-size: clamp(0.875rem, 1.2vw, 0.95rem);
+  color: rgba(38, 22, 27, 0.65);
+}
+
+/* Адаптивна мозаїка: 2 колонки без пропусків (мобілка/планшет) -> 3 колонки (десктоп) */
+.pf-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.pf-mosaic-col {
+  display: contents;
+}
+
+.pf-shot {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(114, 33, 56, 0.2);
+  background-color: #f3ece6;
+}
+
+.pf-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.pf-shot:hover img {
+  transform: scale(1.03);
+}
+
+/* На мобілці та планшеті (< 1024px) усі фото в однакових пропорціях, а 7-ме закриває ряд */
+@media (max-width: 1023px) {
+  .pf-shot {
+    aspect-ratio: 4 / 4.6;
+  }
+
+  .pf-mosaic-col:last-child .pf-shot:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pf-mosaic {
+    gap: 1.25rem;
+  }
+}
+
+/* На десктопі (>= 1024px) — збалансована 3-колонкова мозаїка рівної висоти для 7 кадрів */
+@media (min-width: 1024px) {
+  .pf-mosaic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+  }
+
+  .pf-mosaic-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  /* Колонка 1 (3 фото): компактніші пропорції */
+  .pf-mosaic-col:nth-child(1) .pf-shot:nth-child(1),
+  .pf-mosaic-col:nth-child(1) .pf-shot:nth-child(3) {
+    aspect-ratio: 4 / 3.75;
+  }
+
+  .pf-mosaic-col:nth-child(1) .pf-shot:nth-child(2) {
+    aspect-ratio: 4 / 3.3;
+  }
+
+  /* Колонки 2 і 3 (по 2 фото): високі кадри, які дорівнюють висоті 1-ї колонки */
+  .pf-mosaic-col:nth-child(2) .pf-shot,
+  .pf-mosaic-col:nth-child(3) .pf-shot {
+    flex: 1 1 0;
+  }
+
+  .pf-mosaic-col:nth-child(2) .pf-shot:nth-child(1) {
+    aspect-ratio: 4 / 4.9;
+  }
+
+  .pf-mosaic-col:nth-child(2) .pf-shot:nth-child(2) {
+    aspect-ratio: 4 / 6.1;
+  }
+
+  .pf-mosaic-col:nth-child(3) .pf-shot:nth-child(1) {
+    aspect-ratio: 4 / 6.1;
+  }
+
+  .pf-mosaic-col:nth-child(3) .pf-shot:nth-child(2) {
+    aspect-ratio: 4 / 4.9;
+  }
+}
+
+.pf-gallery-caption {
+  margin-top: 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(38, 22, 27, 0.6);
+}
+
+/* Список умов 01–06 */
+.pf-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(114, 33, 56, 0.28);
+}
+
+.pf-checklist li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid rgba(114, 33, 56, 0.28);
+  font-size: clamp(0.9375rem, 1.2vw, 1.05rem);
+  line-height: 1.5;
+  color: #26161b;
+}
+
+@media (min-width: 768px) {
+  .pf-checklist li {
+    gap: 1.25rem;
+    padding: 1.15rem 0;
+  }
+}
+
+.pf-checklist-num {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #722138;
+  min-width: 1.75rem;
+  flex-shrink: 0;
+}
+
+.pf-package-note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(38, 22, 27, 0.65);
+}

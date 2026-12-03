@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth scroll-pt-[7.5rem] md:scroll-pt-[5.5rem]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Портретна фотографія Nicole Frame — побачити себе, відчути себе. Індивідуальні портретні зйомки у природному та студійному світлі.">
+  <title>Портрет — Nicole Frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body class="bg-cream text-ink">
+
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-[100] w-full border-b border-ink/10 bg-surface-alt">
+    <div class="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:min-h-[5.5rem] md:py-0">
+      <div class="logo">
+        <a href="/" aria-label="Nicole Frame — на головну" class="block transition duration-300 hover:opacity-80">
+          <img src="/assets/icons/logo.svg" alt="Nicole Frame" width="160" height="78" class="h-12 md:h-[4.9rem] w-auto">
+        </a>
+      </div>
+
+      <nav aria-label="Основна навігація" class="main-nav order-3 min-w-0 w-full md:order-none md:w-auto">
+        <ul class="flex flex-wrap items-center gap-x-3 sm:gap-x-5 gap-y-1 text-xs sm:text-sm md:text-base min-[1100px]:gap-x-6 min-[1350px]:gap-x-[3.8rem] min-[1350px]:text-[1.57rem]">
+          <li class="group relative">
+            <a href="/#portfolio" aria-current="page" class="nav-link inline-flex items-center gap-2">Портфоліо
+              <span aria-hidden="true" class="hidden h-[6px] w-[6px] rotate-45 border-b-2 border-r-2 border-current transition duration-300 md:inline-block md:group-hover:-rotate-[135deg] md:group-focus-within:-rotate-[135deg]"></span>
+            </a>
+            <ul class="absolute left-0 top-full z-[200] hidden min-w-56 border border-primary bg-white py-3 shadow-lg md:group-hover:block md:group-focus-within:block">
+              <li><a class="sub-link" href="/portfolio/portrait.html" aria-current="page">Портрет</a></li>
+              <li><a class="sub-link" href="/portfolio/family.html">Родина</a></li>
+              <li><a class="sub-link" href="/portfolio/love-story.html">Історія кохання</a></li>
+              <li><a class="sub-link" href="/portfolio/wedding.html">Весілля</a></li>
+              <li><a class="sub-link" href="/portfolio/commercial.html">Комерція</a></li>
+            </ul>
+          </li>
+          <li class="group relative">
+            <a href="/#process" class="nav-link inline-flex items-center gap-2">Послуги
+              <span aria-hidden="true" class="hidden h-[6px] w-[6px] rotate-45 border-b-2 border-r-2 border-current transition duration-300 md:inline-block md:group-hover:-rotate-[135deg] md:group-focus-within:-rotate-[135deg]"></span>
+            </a>
+            <ul class="absolute left-0 top-full z-[200] hidden min-w-56 border border-primary bg-white py-3 shadow-lg md:group-hover:block md:group-focus-within:block">
+              <li><a class="sub-link" href="/#calculator">Особиста зйомка</a></li>
+              <li><a class="sub-link" href="/#calculator">Комерційна зйомка</a></li>
+            </ul>
+          </li>
+          <li><a href="/about.html" class="nav-link">Про мене</a></li>
+          <li><a href="/blog/index.html" class="nav-link">Блог</a></li>
+          <li><a href="/#contacts" class="nav-link">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex shrink-0 items-center">
+        <a href="/#calculator" class="btn btn-primary text-xs md:text-[1.4rem]">Дізнатися вартість</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ПЕРШИЙ ЕКРАН: ПОРТФОЛІО / ПОРТРЕТ -->
+    <section aria-labelledby="portrait-hero-title" class="border-b border-primary bg-cream py-12 md:py-20">
+      <div class="wrap">
+        <div class="pf-hero-grid">
+          <div>
+            <p class="pf-kicker">Портфоліо / Портрет</p>
+            <h1 id="portrait-hero-title" class="pf-h1">
+              Побачити себе.<br>
+              Відчути себе.
+            </h1>
+            <hr class="pf-divider">
+            <p class="pf-lead">
+              Не ідеальний образ, а ви — зі своїм характером, ніжністю й силою. Портретна зйомка, де не потрібно бути кимось іншим.
+            </p>
+            <div class="pf-hero-actions">
+              <a href="/#calculator" class="btn btn-primary">Дізнатися вартість</a>
+            </div>
+          </div>
+
+          <div class="pf-hero-photo">
+            <img
+              src="/assets/images/portret-1.webp"
+              alt="Жіночий портрет біля вікна у м’якому природному світлі"
+              width="600"
+              height="645"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ВСТУПНИЙ АКЦЕНТ -->
+    <section aria-labelledby="portrait-intro-title" class="border-b border-primary bg-cream py-12 md:py-20">
+      <div class="wrap">
+        <div class="pf-intro-grid">
+          <h2 id="portrait-intro-title" class="pf-h2">
+            Час, який належить тільки вам
+          </h2>
+
+          <div class="pf-intro-text">
+            <p>
+              Для нового етапу, особистого бренду чи просто для себе. Ми знайдемо простір, де вам легко, і світло, яке підкреслить вашу природність. Можна сміятися, мовчати й не знати, куди подіти руки — я допоможу.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ГАЛЕРЕЯ «ІСТОРІЇ У КАДРАХ» -->
+    <section aria-labelledby="portrait-gallery-title" class="border-b border-primary bg-cream py-12 md:py-20">
+      <div class="wrap">
+        <div class="pf-gallery-header">
+          <p class="pf-kicker">Серія робіт</p>
+          <h2 id="portrait-gallery-title" class="pf-h2">Історії у кадрах</h2>
+          <p class="pf-gallery-subtitle">Живі миті, до яких хочеться повертатися</p>
+        </div>
+
+        <div class="pf-mosaic">
+          <!-- Колонка 1 -->
+          <div class="pf-mosaic-col">
+            <figure class="pf-shot pf-shot--tall">
+              <img src="/assets/images/portret-2.webp" alt="Портрет у бордовій блузі біля вікна" width="400" height="480" loading="lazy" decoding="async">
+            </figure>
+            <figure class="pf-shot pf-shot--square">
+              <img src="/assets/images/portret-4.webp" alt="Щирий усміхнений портрет великим планом" width="400" height="390" loading="lazy" decoding="async">
+            </figure>
+            <figure class="pf-shot pf-shot--tall">
+              <img src="/assets/images/portret-5.webp" alt="Чоловічий атмосферний портрет у теплому світлі" width="400" height="480" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <!-- Колонка 2 -->
+          <div class="pf-mosaic-col">
+            <figure class="pf-shot pf-shot--wide">
+              <img src="/assets/images/portret-3.webp" alt="Портрет у бордовій сукні серед поля" width="400" height="320" loading="lazy" decoding="async">
+            </figure>
+            <figure class="pf-shot pf-shot--tall">
+              <img src="/assets/images/portret-6.webp" alt="Міський стильний портрет у світлому костюмі" width="400" height="480" loading="lazy" decoding="async">
+            </figure>
+          </div>
+
+          <!-- Колонка 3 -->
+          <div class="pf-mosaic-col">
+            <figure class="pf-shot pf-shot--tall">
+              <img src="/assets/images/portret-7.webp" alt="Теплий портрет у в’язаному светрі" width="400" height="480" loading="lazy" decoding="async">
+            </figure>
+            <figure class="pf-shot pf-shot--square">
+              <img src="/assets/images/portret-8.webp" alt="Студійний портрет у стриманих тонах" width="400" height="390" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+
+        <p class="pf-gallery-caption">
+          Весна–зима / Портрет / 35–85 мм
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. ПРО ВАШУ ЗЙОМКУ: ВАШ ПОРТРЕТ -->
+    <section aria-labelledby="portrait-package-title" class="border-b border-primary bg-cream py-12 md:py-20">
+      <div class="wrap">
+        <div class="pf-package-grid">
+          <div>
+            <p class="pf-kicker">Про вашу зйомку</p>
+            <h2 id="portrait-package-title" class="pf-h2">Ваш портрет</h2>
+            <hr class="pf-divider">
+            <p class="pf-lead">
+              Усе лишнє вже продумано. Деталі й вартість узгодимо під вашу історію.
+            </p>
+            <div class="pf-hero-actions">
+              <a href="/#calculator" class="btn btn-primary">Дізнатися вартість</a>
+            </div>
+          </div>
+
+          <div>
+            <ol class="pf-checklist">
+              <li>
+                <span class="pf-checklist-num">01</span>
+                <span>Розмова про ідею та настрій</span>
+              </li>
+              <li>
+                <span class="pf-checklist-num">02</span>
+                <span>Допомога з одягом і вибором локації</span>
+              </li>
+              <li>
+                <span class="pf-checklist-num">03</span>
+                <span>До 1,5 години неспішної зйомки</span>
+              </li>
+              <li>
+                <span class="pf-checklist-num">04</span>
+                <span>30 фото в авторській обробці</span>
+              </li>
+              <li>
+                <span class="pf-checklist-num">05</span>
+                <span>Приватна галерея для завантаження</span>
+              </li>
+              <li>
+                <span class="pf-checklist-num">06</span>
+                <span>Версії для друку та соцмереж</span>
+              </li>
+            </ol>
+            <p class="pf-package-note">
+              Оренда студії, візаж чи додаткові послуги — за вашим бажанням.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФІНАЛЬНИЙ CTA -->
+    <section aria-labelledby="cta-title" class="border-b border-primary py-12 md:py-24 text-center bg-cream">
+      <div class="wrap">
+        <h2 id="cta-title" class="section-title">Хочете обговорити вашу зйомку?</h2>
+        <p class="section-desc mx-auto mb-6 md:mb-9 text-sm md:text-fs-lg text-ink opacity-85 pt-4">Розрахуйте вартість у калькуляторі або напишіть нам, щоб підібрати дату та формат.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-5">
+          <a href="/#calculator" class="btn btn-primary h-12 md:h-[3.25rem] w-full sm:w-56 text-sm tracking-wide">Розрахувати вартість</a>
+          <a href="/#contacts" class="btn btn-outline h-12 md:h-[3.25rem] w-full sm:w-56 text-sm tracking-wide">Написати нам</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface-alt pt-4">
+    <div class="wrap">
+      <div class="grid gap-8 md:gap-16 py-10 md:py-20 md:grid-cols-[1.5fr_1fr_1.4fr]">
+        <div>
+          <div class="logo">
+            <img src="/assets/icons/logo.svg" alt="Nicole Frame" width="160" height="78" class="h-12 md:h-[4.9rem] w-auto">
+          </div>
+          <p class="mt-4 md:mt-6 text-sm md:text-fs-lg leading-relaxed opacity-85">Особисті історії. Цілеспрямовані бренд-образи.<br>Фотографія для людей, моментів і бізнесу.</p>
+        </div>
+        <div>
+          <h2 class="mb-4 md:mb-6 font-heading text-xl md:text-[1.8rem] font-medium">Навігація</h2>
+          <nav aria-label="Навігація у підвалі">
+            <ul class="flex flex-col gap-2 md:gap-4 text-sm md:text-fs-lg">
+              <li><a href="/#portfolio" class="footer-link">Портфоліо</a></li>
+              <li><a href="/#process" class="footer-link">Послуги</a></li>
+              <li><a href="/about.html" class="footer-link">Про мене</a></li>
+              <li><a href="/blog/index.html" class="footer-link">Блог</a></li>
+              <li><a href="/#contacts" class="footer-link">Контакти</a></li>
+              <li><a href="/#calculator" class="footer-link">Розрахувати вартість</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div>
+          <h2 class="mb-4 md:mb-6 font-heading text-xl md:text-[1.8rem] font-medium">Плануйте зйомку</h2>
+          <address class="flex flex-col gap-3 md:gap-5 text-sm md:text-fs-lg not-italic">
+            <a href="mailto:hello@nicoleframe.example" class="inline-flex items-center gap-3 transition duration-300 hover:text-primary"><i class="fa-solid fa-envelope text-primary" aria-hidden="true"></i> hello@nicoleframe.example</a>
+            <a href="tel:+380988421125" class="inline-flex items-center gap-3 transition duration-300 hover:text-primary"><i class="fa-solid fa-phone text-primary" aria-hidden="true"></i> +380988421125</a>
+            <p class="-mt-1 text-xs md:text-fs-sm text-muted">Контактні дані — заповнювачі.</p>
+          </address>
+          <nav class="mt-5 md:mt-7 flex gap-4 md:gap-5" aria-label="Соціальні мережі">
+            <a href="#" aria-label="Instagram" class="icon-btn size-10 md:size-[3.5rem]"><i class="fa-brands fa-instagram text-xl md:text-[2.35rem]" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Facebook" class="icon-btn size-10 md:size-[3.5rem]"><i class="fa-brands fa-facebook-f text-xl md:text-[2.35rem]" aria-hidden="true"></i></a>
+            <a href="#" aria-label="LinkedIn" class="icon-btn size-10 md:size-[3.5rem]"><i class="fa-brands fa-linkedin-in text-xl md:text-[2.35rem]" aria-hidden="true"></i></a>
+          </nav>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-primary py-6 md:py-8 text-xs md:text-fs-base opacity-85">
+        <p><small class="text-inherit">&copy; 2026 Nicole Frame. Усі права захищені.</small></p>
+        <p><a href="#" class="transition duration-300 hover:text-primary">Політика конфіденційності</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
